@@ -1,0 +1,633 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title[Mean size of an extremal DGFF cluster]{Mean size of an extremal cluster of the two-dimensional discrete Gaussian free field}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $\nu$ be the extremal cluster law of the two-dimensional discrete Gaussian free field constructed by Biskup and Louidor, let $g=2/\pi$ and $\alpha=2/\sqrt{g}$, and let $f_h(\varphi)=\#\{z\in\Z^2:0\le\varphi_z\le h\}$. We prove that
+\[
+ \lim_{h\to\infty} e^{-\alpha h}\,\E_\nu f_h = \frac{1}{\alpha R_0(m_0)} \in (0,\infty),
+\]
+where $R_0$ is the inner-boundary ballot functional of Gufler and Louidor for a single-point inner boundary ($V=B(0,1/4)$, $k=0$, $\zeta=0$) and $m_0=0$ in their centering convention. This resolves Conjecture~16.6 of Biskup and identifies the limit as $1/(\alpha R_0(0))$, with $R_0$ the inner-boundary functional of Gufler and Louidor; we write $R_0(m_0)=R_0(0)$ below to keep their notation. Along the way we show that the exponentially weighted count $B(h)=\E_\nu\sum_z e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}$ equals both $\E_\nu[e^{hD(\varphi)-h^2/2}]$ and $R_0(m_0-h)/R_0(m_0)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}
+
+Let $a\colon\Z^2\to[0,\infty)$ be the potential kernel of simple symmetric random walk on $\Z^2$, normalized by $a(0)=0$ and $a(e)=1$ for every nearest neighbor $e\in\Z^2$ with $|e|=1$. It satisfies the discrete Poisson equation
+\[
+ (\Delta a)(x) := \frac{1}{4}\sum_{|e|=1} a(x+e) - a(x) = \delta_{0,x} \qquad (x\in\Z^2),
+\]
+together with the explicit short-range values $a(1,1)=4/\pi$ and $a(2,0)=4-8/\pi$, and the logarithmic growth $a(x)=g\log|x|+c_0+O(|x|^{-2})$ as $|x|\to\infty$, where $g=2/\pi$; see~\cite[(1.31), Exercises~1.18 and~1.20, Lemma~1.21]{Biskup17} for the Fourier representation, the Poisson equation, the Green function of $\Z^2\setminus\{0\}$ and the asymptotics, and~\cite[Section~15]{Spitzer76} for the explicit values. Set
+\[
+ \alpha = \frac{2}{\sqrt{g}} = \sqrt{2\pi}.
+\]
+Under a probability measure $P$, let $\phi=(\phi_x)_{x\in\Z^2}$ be the centered pinned discrete Gaussian free field on $\Z^2\setminus\{0\}$ (so $\phi_0=0$ almost surely) with covariance
+\[
+ \Cov(\phi_x,\phi_y) = a(x) + a(y) - a(x-y) \qquad (x,y\in\Z^2),
+\]
+and define the drifted field $X=(X_z)_{z\in\Z^2}$ by
+\[
+ X_z = \phi_z + \alpha a(z).
+\]
+In particular $X_0=0$. For $R\ge 1$ and $h\ge 0$, write $D_R=\{z\in\Z^2 : |z|_\infty \le R\}$,
+\[
+ A_R(h) = \Big\{\min_{z\in D_R} X_z \ge -h\Big\},
+ \qquad p_R = P(A_R(0)),
+ \qquad \nu_R = \mathcal{L}\big(X \mid A_R(0)\big).
+\]
+By Theorems~2.3 and~2.4 of Biskup and Louidor~\cite{BL18}, as $R\to\infty$ the finite-volume measures $\nu_R$ converge weakly in the product topology on $\mathbb{R}^{\Z^2}$ to the extremal cluster law $\nu$, and there is a constant $c_*>0$ such that $p_R \sim c_*/\sqrt{\log R}$. In~\cite{BL18} and~\cite[(11.2)]{Biskup17}, the conditioning is written over Euclidean disks $\{z\in\Z^2 : |z|\le r\}$ rather than $\ell_\infty$ boxes $D_R$; since the Euclidean disk of radius $R$ sits inside $D_R$, which sits inside the disk of radius $\sqrt{2}\,R$, and the survival probabilities at radii $R$ and $\sqrt{2}\,R$ have ratio tending to~$1$, local convergence to the same limit $\nu$ and the asymptotic $p_R\sim c_*/\sqrt{\log R}$ hold equally for $\ell_\infty$ boxes.
+
+For a cluster configuration $\varphi\in[0,\infty)^{\Z^2}$ with $\varphi_0=0$, define the depth-$h$ counting functional
+\[
+ f_h(\varphi) = \#\{z\in\Z^2 : 0 \le \varphi_z \le h\} = \sum_{z\in\Z^2} \1_{[0,h]}(\varphi_z),
+\]
+as in~\cite[(16.7)]{Biskup17}. Conjecture~16.6 of Biskup~\cite[p.~222]{Biskup17} asks whether $\lim_{h\to\infty} e^{-\alpha h}\E_\nu f_h$ exists in $(0,\infty)$. We resolve this conjecture and express the limit in terms of the inner-boundary ballot functional $R_0$ of Gufler and Louidor~\cite{GL22}. Specifically, let $D$ denote the local neighbor score
+\[
+ D(\varphi) = \frac{1}{4}\sum_{|e|=1} \varphi_e - \alpha,
+\]
+and let $R_0$ be the inner-boundary functional of~\cite[Theorem~1.1 and Propositions~1.2, 1.4, 1.5]{GL22} for the outer domain $U=(-1,1)^2$, the single-point inner domain $V=B(0,1/4)$ at scale $k=0$, and cutoffs $\zeta=\eta=0$. Under~\cite[(1.6)]{GL22}, the centering at scale $k=0$ is $m_0=0$ (since $\log^+ 0=0$); we keep $m_0$ in the statement so the boundary offset is unambiguous independently of any convention for the logarithm at zero.
+
+\begin{theorem}\label{thm:main}
+Let $\nu$ be the extremal cluster law of the two-dimensional discrete Gaussian free field, with $g=2/\pi$ and $\alpha=2/\sqrt{g}$.
+\begin{enumerate}
+ \item For every $h\ge 0$, the quantity $B(h) := \E_\nu\big[e^{h D(\varphi) - h^2/2}\big]$ is finite, strictly positive, smooth, and log-concave on $[0,\infty)$, and satisfies
+ \begin{equation}\label{eq:B-chain}
+  B(h)
+  = \lim_{R\to\infty}\frac{P(A_R(h))}{p_R}
+  = \E_\nu\sum_{z\in\Z^2} e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}
+  = \frac{R_0(m_0 - h)}{R_0(m_0)}.
+ \end{equation}
+ \item As $h\to\infty$, one has $B(h)/h \to 1/R_0(m_0) \in (0,\infty)$ and $B'(h)\to 1/R_0(m_0)$. Consequently,
+ \begin{equation}\label{eq:conj166}
+  \lim_{h\to\infty} e^{-\alpha h}\,\E_\nu f_h = \frac{1}{\alpha R_0(m_0)} \in (0,\infty).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Conjecture~16.6 was formulated in~\cite[Section~16.2]{Biskup17} as a step toward Conjecture~16.5 on the asymptotic size of the deep extremal level sets of the two-dimensional discrete Gaussian free field (via the cluster decomposition in~\cite[(16.6)]{Biskup17}). Ding and Zeitouni~\cite{DZ14} showed that the level set $\Gamma_N(t)$ at depth $t$ below the maximum has size between $e^{ct}$ and $e^{Ct}$ with high probability (see~\cite[Theorem~9.1]{Biskup17}), and Conjecture~16.5 sharpens this. The convergence in law of the centred maximum is due to Bramson, Ding and Zeitouni~\cite{BDZ16}; the extremal process of local maxima was constructed by Biskup and Louidor~\cite{BL16}, and its cluster law $\nu$, studied here, in~\cite{BL18}. Biskup and Louidor~\cite[Theorem~2.1]{BL18} show that $\#\{z:\varphi_z\le c\}<\infty$ $\nu$-almost surely, so $f_h<\infty$; Corollary~2.2 there gives the cluster-process representation in which $f_h$ is the relevant object, and~\cite[Theorem~2.6]{BL18} gives the fractional moment $\E_\nu\big[(\sum_z e^{-\beta\varphi_z})^{\alpha/\beta}\big]<\infty$ for $\beta>\alpha$. Theorem~1.6 of Cortines, Louidor, Ma, and \v{S}vejda~\cite{CMLS26} is stated for the image $\sigma_\beta$ of $\nu$ under $\varphi\mapsto(e^{-\beta\varphi_y})_y$ (defined in their proof of Theorem~1.5, where the field is $-\varphi$); it gives the $L^1$-summability $\E_\nu\sum_{z} e^{-\beta\varphi_z}<\infty$ for every $\beta>\alpha$, which implies $\E_\nu f_h \le C_\beta e^{\beta h}$ for $\beta>\alpha$ and is consistent with~\eqref{eq:conj166}. The neighbouring Conjecture~16.7 of~\cite{Biskup17}, on near-maxima at depth of order $\sqrt{\log N}$, was proved by Biskup, Gufler and Louidor~\cite{BGL24}.
+
+For branching Brownian motion, Cortines, Hartung, and Louidor~\cite{CHL19} proved the analogues of both conjectures: $\E\,\mathcal C([-v,0])\sim C_\star e^{\sqrt2 v}$ for the cluster law~\cite[Proposition~1.5]{CHL19}, the analogue of Conjecture~16.6, and the growth of the extremal level sets~\cite[Theorem~1.1]{CHL19}, the analogue of Conjecture~16.5; they remark that their arguments should carry over to the discrete Gaussian free field. Our proof follows the same outline: the Gaussian rerooting by $e^{-\alpha X_z}$ (Lemma~\ref{lem:reroot}) plays the role of their many-to-one step, and the ballot theorem of Gufler and Louidor~\cite{GL22} replaces their ballot estimate for a decorated random walk. The score tilt of Lemma~\ref{lem:score-tilt}, the single-pin density change~\eqref{eq:pin-change} and the log-concavity step that upgrades $B(h)\sim h/R_0(0)$ to $B'(h)\to 1/R_0(0)$ have no counterpart there. Theorem~\ref{thm:main} concerns the mean of $f_h$ only. For branching Brownian motion the mean is carried by rare large clusters~\cite{CHL19b}, and a typical cluster is smaller than its mean by a factor $e^{-\Theta(v^{2/3})}$~\cite{HLW24}.
+
+Gufler and Louidor~\cite{GL22} cite two forthcoming works that bear on this question, by Fels, Hartung, and Louidor on extreme level sets of the discrete Gaussian free field, and by Gufler, Louidor and Yeo on the pinned field repelled from zero; neither has appeared. Theorem~\ref{thm:main} settles Conjecture~16.6 directly from published inputs: the cluster construction and annular repulsion bounds of~\cite{BL18}, the finite-volume cluster convergence~\cite[Theorem~11.1]{Biskup17}, the ballot asymptotics of~\cite{GL22}, and Pr\'ekopa's log-concavity theorem~\cite{Pre71,Pre73}.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:tilt} proves a convex-conditioning sub-Gaussian lemma via Pr\'ekopa's theorem~\cite{Pre71,Pre73} and establishes the first equality in~\eqref{eq:B-chain} together with smoothness and log-concavity of~$B$. Section~\ref{sec:reroot} extracts the required uniform annular localization from~\cite{BL18} and proves the second equality in~\eqref{eq:B-chain} by Gaussian rerooting. Section~\ref{sec:ballot} verifies the hypotheses of~\cite{GL22} for the single-point inner boundary $V=B(0,1/4)$ at $k=0$ and evaluates $B(h)=R_0(m_0-h)/R_0(m_0)$ by comparing two single-pin conditionings under a common ceiling. Section~\ref{sec:tauberian} completes the proof of Theorem~\ref{thm:main} via the secant squeeze for $\log B$ and a Stieltjes integration. Section~\ref{sec:numerics} summarizes finite-volume numerical checks of the exact covariance, tilt and rerooting identities.
+
+\section{Exponential score tilting and convex conditioning}\label{sec:tilt}
+
+We begin with an integrability estimate for conditioned Gaussian vectors that is used twice below: once for the pinned field on $D_R$ and once for the zero-boundary field in a square.
+
+\begin{lemma}[Sub-Gaussian bound under convex conditioning]\label{lem:prekopa}
+Let $Y$ be a Gaussian random vector supported on an affine subspace of $\R^m$, let $K\subset\R^m$ be a convex set with $\Pb(Y\in K)>0$, and let $L=\langle w,Y\rangle+b$ be an affine functional with unconditional variance $\sigma^2=\Var(L)\le 1$. Writing $m_K=\E[L\mid Y\in K]$, we have
+\begin{equation}\label{eq:subg}
+ \E\big[e^{t(L-m_K)} \mid Y\in K\big] \le e^{\sigma^2 t^2/2} \le e^{t^2/2} \qquad (t\in\R),
+\end{equation}
+and in particular $\Var(L\mid Y\in K)\le \sigma^2 \le 1$. Moreover, if $(L_n)_{n\ge 1}$ is a tight sequence of random variables each arising as such a conditioned functional $L$ with unconditional variance at most~$1$, then $\sup_{n\ge 1} |\E[L_n]|<\infty$ and $\sup_{n\ge 1}\E[e^{t L_n}]<\infty$ for every $t\in\R$.
+\end{lemma}
+
+The first inequality in~\eqref{eq:subg} is a special case of Harg\'e's convex/log-concave correlation inequality~\cite{Har04} (see also~\cite[(8.19)--(8.20)]{SW14}), and the variance bound goes back to Brascamp and Lieb~\cite{BL76}; we include a short proof for completeness.
+
+
+\begin{proof}
+Write $\mu=\E[L]$ and $v=\Cov(Y,L)$, so that $\langle w,v\rangle=\sigma^2$ and $v$ lies in the linear subspace parallel to the support of~$Y$. By the Cameron--Martin shift for finite-dimensional Gaussian measures, for every $t\in\R$,
+\[
+ \E\big[e^{t(L-\mu)}\1_{\{Y\in K\}}\big]
+ = e^{\sigma^2 t^2/2}\,\Pb(Y+tv\in K)
+ = e^{\sigma^2 t^2/2}\,\Pb(Y\in K-tv).
+\]
+Define
+\[
+ g(t) := \log\Pb(Y\in K-tv)
+ = \log\E\big[e^{t(L-\mu)}\mid Y\in K\big] + \log\Pb(Y\in K) - \frac{\sigma^2 t^2}{2}.
+\]
+Because the Gaussian density on the affine support of $Y$ is log-concave and the set $\{(y,t):y+tv\in K\}$ is convex, Pr\'ekopa's theorem~\cite{Pre71,Pre73} implies that $t\mapsto\Pb(Y+tv\in K)$ is log-concave on $\R$, so $g$ is concave on $\R$. Since $L$ has finite exponential moments of all orders, $g$ is smooth on $\R$, and differentiating at $t=0$ yields $g'(0)=\E[L-\mu\mid Y\in K]=m_K-\mu$. By concavity, $g(t)\le g(0)+g'(0)t$ for all $t\in\R$, which rearranges to
+\[
+ \log\E\big[e^{t(L-m_K)}\mid Y\in K\big] \le \frac{\sigma^2 t^2}{2} \le \frac{t^2}{2},
+\]
+proving~\eqref{eq:subg}. Expanding both sides of the logarithmic inequality to second order at $t=0$ gives $\Var(L\mid Y\in K)\le\sigma^2\le 1$.
+
+Now suppose $(L_n)_{n\ge 1}$ is tight, with $m_n=\E[L_n]$ and $\Var(L_n)\le 1$. Choose $M>0$ such that $\Pb(|L_n|>M)\le 1/2$ for all $n$. By Chebyshev's inequality, $\Pb(|L_n-m_n|\ge 2)\le \Var(L_n)/4 \le 1/4$ for all $n$. Hence for every $n$ the events $\{|L_n|\le M\}$ and $\{|L_n-m_n|<2\}$ intersect, which forces $|m_n|<M+2$. Inserting this uniform bound on $|m_n|$ into~\eqref{eq:subg} yields $\E[e^{t L_n}]\le e^{|t|(M+2)+t^2/2}$ for all $n\ge 1$ and $t\in\R$.
+\end{proof}
+
+Next we record the covariance properties of the local score $D(X)=\frac{1}{4}\sum_{|e|=1} X_e - \alpha$ under the unconditioned pinned measure $P$. Since $a(e)=1$ at each of the four nearest neighbors of the origin, we have $D(X)=\frac{1}{4}\sum_{|e|=1}\phi_e$.
+
+\begin{lemma}[Local score tilt]\label{lem:score-tilt}
+Under $P$, the centered Gaussian variable $D(X)=\frac{1}{4}\sum_{|e|=1} X_e - \alpha$ satisfies $\Var_P(D(X))=1$ and
+\[
+ \Cov_P(D(X), X_x) = \psi_x := \1_{\{x\ne 0\}} \qquad (x\in\Z^2).
+\]
+Consequently, for every $R\ge 1$, every $h\ge 0$, and every bounded measurable functional $F\colon\R^{D_R}\to\R$,
+\begin{equation}\label{eq:finite-shift}
+ \frac{\E_P\big[F(X)\1_{A_R(h)}\big]}{p_R}
+ = \E_{\nu_R}\big[e^{h D(X) - h^2/2}\,F(X - h\psi)\big].
+\end{equation}
+In particular, taking $F\equiv 1$ gives
+\begin{equation}\label{eq:finite-B}
+ \frac{P(A_R(h))}{p_R} = \E_{\nu_R}\big[e^{h D(X) - h^2/2}\big].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For nearest neighbors $e,e'$ of $0$, $\Cov_P(\phi_e,\phi_{e'})=a(e)+a(e')-a(e-e')=2-a(e-e')$. Among the $16$ ordered pairs $(e,e')$, four are diagonal ($e=e'$, $a(0)=0$), eight are adjacent ($|e-e'|=\sqrt{2}$, $a(1,1)=4/\pi$), and four are opposite ($|e-e'|=2$, $a(2,0)=4-8/\pi$). Summing gives
+\[
+ \Var_P(D(X))
+ = \frac{1}{16}\Big(4\cdot 2 + 8\Big(2-\frac{4}{\pi}\Big) + 4\Big(\frac{8}{\pi}-2\Big)\Big)
+ = \frac{16}{16} = 1.
+\]
+For any $x\in\Z^2$, using $a(e)=1$ and $\Delta a = \delta_0$,
+\[
+ \Cov_P(D(X), X_x)
+ = \frac{1}{4}\sum_{|e|=1} \big(a(e)+a(x)-a(x-e)\big)
+ = 1 + a(x) - \frac{1}{4}\sum_{|e|=1} a(x-e)
+ = 1 - (\Delta a)(x)
+ = \1_{\{x\ne 0\}}.
+\]
+Therefore, under the tilted measure $dQ_h = e^{hD(X)-h^2/2}\,dP$, the vector $(X_x)_{x\in D_R}$ has the law of $(X_x + h\psi_x)_{x\in D_R}$ under $P$. For any bounded measurable $G\colon\R^{D_R}\to\R$,
+\[
+ \E_P\big[e^{hD(X)-h^2/2} G(X)\big] = \E_P\big[G(X + h\psi)\big].
+\]
+Set $G(Y) = F(Y-h\psi)\1_{A_R(0)}(Y)$. Because $X_0=0$ almost surely and $h\ge 0$, we have $X_0+h\psi_0=0\ge 0$, so $X+h\psi\in A_R(0)$ holds if and only if $X_x\ge -h$ for all $x\in D_R\setminus\{0\}$, which coincides with $A_R(h)$. Thus
+\[
+ \E_P\big[e^{hD(X)-h^2/2} F(X-h\psi)\1_{A_R(0)}\big] = \E_P\big[F(X)\1_{A_R(h)}\big].
+\]
+Dividing both sides by $p_R=P(A_R(0))$ yields~\eqref{eq:finite-shift}, and $F\equiv 1$ gives~\eqref{eq:finite-B}.
+\end{proof}
+
+\begin{proposition}\label{prop:B-exists}
+For every $h\ge 0$, the limit
+\begin{equation}\label{eq:B-def}
+ B(h) := \lim_{R\to\infty}\frac{P(A_R(h))}{p_R} = \E_\nu\big[e^{h D(\varphi) - h^2/2}\big]
+\end{equation}
+exists in $(0,\infty)$, with $B(0)=1$. Moreover, $B$ is smooth, nondecreasing, and log-concave on $[0,\infty)$, and for every $t\in\R$,
+\begin{equation}\label{eq:D-unif-exp}
+ \sup_{R\ge 1} \E_{\nu_R}\big[e^{t D(X)}\big] < \infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Under $P$, the restriction of $X$ to $D_R$ is Gaussian on the affine subspace $\{x_0=0\}$, the event $A_R(0)=\{\min_{D_R} X\ge 0\}$ is convex with $p_R>0$, and $\Var_P(D(X))=1$ by Lemma~\ref{lem:score-tilt}. Because $\nu_R\Rightarrow\nu$ locally as $R\to\infty$, the laws of $D(X)$ under $\nu_R$ converge weakly to the law of $D(\varphi)$ under $\nu$ and are therefore tight. Lemma~\ref{lem:prekopa} immediately implies~\eqref{eq:D-unif-exp} for every $t\in\R$. In particular, for any fixed $h\ge 0$, the family $e^{h D(X)-h^2/2}$ is uniformly bounded in $L^2(\nu_R)$ (take $t=2h$), hence uniformly integrable under $\nu_R$. Weak convergence $\nu_R\Rightarrow\nu$ and~\eqref{eq:finite-B} therefore yield~\eqref{eq:B-def}.
+
+By Fatou's lemma and~\eqref{eq:D-unif-exp}, $\E_\nu[e^{t D(\varphi)}]<\infty$ for all $t\in\R$, so $B(h)=\E_\nu[e^{h D(\varphi)-h^2/2}]$ is smooth and strictly positive on $\R$, with $B(0)=1$. Monotonicity of $B$ on $[0,\infty)$ follows from $A_R(h_1)\subset A_R(h_2)$ for $h_1\le h_2$. Finally, for each fixed $R\ge 1$, the set $\{(x,h)\in\R^{D_R}\times[0,\infty): x_0=0,\ x_z+h\ge 0\ \forall z\in D_R\}$ is convex, so Pr\'ekopa's theorem shows that $h\mapsto P(A_R(h))$ is log-concave on $[0,\infty)$. Dividing by the $h$-independent constant $p_R$ and letting $R\to\infty$ preserves log-concavity of~$B$ on $[0,\infty)$.
+\end{proof}
+
+\section{Annular localization and Gaussian rerooting}\label{sec:reroot}
+
+To relate $B(h)$ to the weighted cluster count, we first record the uniform annular repulsion estimate implicit in Biskup and Louidor's proof of Proposition~5.1 in~\cite{BL18}.
+
+\begin{lemma}[Uniform annular localization]\label{lem:loc}
+For every fixed $b<\infty$,
+\begin{equation}\label{eq:loc}
+ \lim_{K\to\infty}\limsup_{r\to\infty} \nu_{2^r}\!\left(\min_{z\in D_{2^r}\setminus D_K} X_z \le b\right) = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We match the notation of Biskup and Louidor~\cite{BL18}, where the field $\varphi' = \alpha a - \phi$ has the same law as $X=\phi+\alpha a$ by symmetry of $\phi$, and $\Delta^j$ denotes the centered square of radius $2^j$ (so $\Delta^j = D_{2^j}$). In the proof of Proposition~5.1 of~\cite{BL18}, fix any $\varepsilon>0$ and let $k\ge 1$ and the auxiliary scale $\ell\ge k$ be chosen sufficiently large as in~\cite[(5.17)--(5.18)]{BL18}. Consider the good event $A_{r,\ell,k}$ defined via~\cite[(3.26), (4.15), (5.17)]{BL18}, on which the random scale $\widetilde{K}$ satisfies $\widetilde{K}\le k$ and the shell averages $S_j$ satisfy $S_j \ge 2\widetilde{R}_k(j)$ for every $k < j \le r$, where $\widetilde{R}_k(j) = C[1+\log^2(1+\max(k,j))]$ for a deterministic constant $C>0$.
+
+By~\cite[(5.18)]{BL18}, for all sufficiently large $r$,
+\[
+ \sqrt{r}\,P\big(A_{r,\ell,k}^c \cap A_{2^r}(0)\big) \le 2\varepsilon.
+\]
+On the other hand, Lemma~4.6 of~\cite{BL18}, that is~\cite[(4.17)]{BL18}, which holds for every $\ell\ge1$, gives $|\min_{\Delta^j\setminus\Delta^{j-1}} \varphi' - S_j| \le \widetilde{R}_{\widetilde{K}}(j)$ for every $j\ge 1$, with the constant $C$ in $\widetilde R_k$ at least that of Lemma~4.6 (the bound~\cite[(5.21)]{BL18} is printed only for $j\le\ell$). The definition~\cite[(5.17)]{BL18} of $A_{r,\ell,k}$ gives $S_j\ge 2\widetilde R_k(j)$ for all $k<j\le r$. On $A_{r,\ell,k}$, since $\widetilde{K}\le k$, every annulus $k < j \le r$ (all the way out to the outermost annulus $j=r$) therefore satisfies
+\[
+ \min_{z\in \Delta^j\setminus\Delta^{j-1}} \varphi'_z \ge S_j - \widetilde{R}_k(j) \ge \widetilde{R}_k(j) \ge C\big[1+\log^2(1+k)\big].
+\]
+Choose $k_0=k_0(b)$ large enough that $C[1+\log^2(1+k_0)] > b$, and set $K=2^k$ with $k\ge k_0$. Then on $A_{r,\ell,k}$ we have $\min_{D_{2^r}\setminus D_K}\varphi' > b$. Consequently, for all sufficiently large $r$,
+\[
+ \nu_{2^r}\!\left(\min_{z\in D_{2^r}\setminus D_K} X_z \le b\right)
+ \le \frac{P(A_{r,\ell,k}^c \cap A_{2^r}(0))}{p_{2^r}}
+ \le \frac{2\varepsilon}{\sqrt{r}\,p_{2^r}}.
+\]
+Since $p_{2^r} \sim c_*/\sqrt{r\log 2}$ by~\cite[Theorem~2.4]{BL18}, the quantity $\sqrt{r}\,p_{2^r}$ has a strictly positive limit as $r\to\infty$. Sending $r\to\infty$, then $K\to\infty$, and finally $\varepsilon\downarrow 0$ gives~\eqref{eq:loc}.
+\end{proof}
+
+\begin{corollary}[Tightness of the shifted minimizer]\label{cor:argmin-tight}
+For every fixed $h\ge 0$,
+\begin{equation}\label{eq:argmin-tight}
+ \lim_{K\to\infty}\limsup_{r\to\infty} p_{2^r}^{-1}\,P\big(A_{2^r}(h),\ \arg\min_{D_{2^r}} X \notin D_K\big) = 0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Because $\Var_P(X_u - X_v)=2a(u-v)>0$ for distinct sites $u\ne v$, the minimizer $\arg\min_{D_R} X$ is almost surely unique for every $R\ge 1$. Apply~\eqref{eq:finite-shift} with $R=2^r$ and $F(Y)=\1_{\{\arg\min_{D_{2^r}} Y \notin D_K\}}$:
+\[
+ p_{2^r}^{-1}\,P\big(A_{2^r}(h),\ \arg\min_{D_{2^r}} X \notin D_K\big)
+ = \E_{\nu_{2^r}}\!\big[e^{h D(X)-h^2/2}\,\1_{\{\arg\min_{D_{2^r}}(X-h\psi)\notin D_K\}}\big].
+\]
+Since $0\in D_{2^r}$ and $(X-h\psi)_0 = X_0 = 0$, the minimum of $X-h\psi$ over $D_{2^r}$ is at most~$0$. If a site $z\in D_{2^r}\setminus D_K$ attains that minimum, then $X_z - h = (X-h\psi)_z \le 0$, so $X_z \le h$. Hence
+\[
+ \big\{\arg\min_{D_{2^r}}(X-h\psi)\notin D_K\big\}
+ \subseteq \Big\{\min_{z\in D_{2^r}\setminus D_K} X_z \le h\Big\}.
+\]
+Applying Cauchy--Schwarz under $\nu_{2^r}$ gives
+\[
+ p_{2^r}^{-1}\,P\big(A_{2^r}(h),\ \arg\min_{D_{2^r}} X \notin D_K\big)
+ \le \Big(\E_{\nu_{2^r}}\big[e^{2h D(X)-h^2}\big]\Big)^{1/2}
+ \nu_{2^r}\!\left(\min_{z\in D_{2^r}\setminus D_K} X_z \le h\right)^{1/2}.
+\]
+The first factor is uniformly bounded in $r$ by~\eqref{eq:D-unif-exp}, and the second vanishes as $r\to\infty$ followed by $K\to\infty$ by Lemma~\ref{lem:loc} with $b=h$.
+\end{proof}
+
+We now establish the finite-volume rerooting identity and pass to the infinite-volume limit.
+
+\begin{lemma}[Finite-volume rerooting]\label{lem:reroot}
+For every $R\ge 1$, every $z\in D_R$, and every $h\ge 0$,
+\begin{equation}\label{eq:reroot}
+ \E_P\big[e^{-\alpha X_z}\1_{\{X_z\le h\}}\1_{A_R(0)}\big]
+ = P\big(\arg\min_{D_R - z} X = -z,\ X_{-z} \ge -h\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $X_z = \phi_z + \alpha a(z)$ with $\Var_P(\phi_z) = 2a(z)$, we have
+\[
+ \E_P\big[e^{-\alpha X_z}\big] = e^{-\alpha^2 a(z)}\,\E_P\big[e^{-\alpha\phi_z}\big] = e^{-\alpha^2 a(z) + \alpha^2 a(z)} = 1.
+\]
+Define the tilted probability measure $d\widetilde{P}_z = e^{-\alpha X_z}\,dP$. Under $\widetilde{P}_z$, the Gaussian field $X$ has unchanged covariances and shifted mean
+\[
+ \E_{\widetilde{P}_z}[X_y]
+ = \alpha a(y) - \alpha\Cov_P(\phi_y,\phi_z)
+ = \alpha\big(a(y-z) - a(z)\big) \qquad (y\in\Z^2).
+\]
+Consider the recentered field $Y_x := X_{x+z} - X_z$ ($x\in\Z^2$). Under $\widetilde{P}_z$, its mean is
+\[
+ \E_{\widetilde{P}_z}[Y_x] = \alpha\big(a(x)-a(z)\big) - \alpha\big(a(0)-a(z)\big) = \alpha a(x),
+\]
+and its covariance is the same as under $P$. Using the translation-invariant variogram $\Var_P(\phi_u - \phi_v) = 2a(u-v)$, we have
+\begin{align*}
+ \Cov_P(Y_x, Y_w)
+ &= \frac{1}{2}\Big(\Var_P(\phi_{x+z}-\phi_z) + \Var_P(\phi_{w+z}-\phi_z) - \Var_P(\phi_{x+z}-\phi_{w+z})\Big) \\
+ &= a(x) + a(w) - a(x-w).
+\end{align*}
+Hence the law of $Y=(Y_x)_{x\in\Z^2}$ under $\widetilde{P}_z$ is exactly $P$.
+
+Because $X_0=0$ and $Y_{-z}=X_0-X_z=-X_z$, the event $\{X_z\le h\}$ is $\{Y_{-z}\ge -h\}$. Similarly, $A_R(0)=\{X_y\ge 0\ \forall y\in D_R\}$ is equivalent to $\{X_y-X_z \ge -X_z\ \forall y\in D_R\}$, i.e., $\{Y_x \ge Y_{-z}\ \forall x\in D_R - z\}$. Since $-z\in D_R-z$ (as $0\in D_R$) and all finite-box values of $Y$ are almost surely distinct, this last event agrees almost surely with $\{\arg\min_{D_R-z} Y = -z\}$. Therefore
+\[
+ \E_P\big[e^{-\alpha X_z}\1_{\{X_z\le h\}}\1_{A_R(0)}\big]
+ = \widetilde{P}_z\big(\arg\min_{D_R-z} Y = -z,\ Y_{-z}\ge -h\big)
+ = P\big(\arg\min_{D_R-z} X = -z,\ X_{-z}\ge -h\big),
+\]
+which is~\eqref{eq:reroot}.
+\end{proof}
+
+\begin{proposition}\label{prop:weighted-count}
+For every $h\ge 0$,
+\begin{equation}\label{eq:weighted-count}
+ B(h) = \E_\nu \sum_{z\in\Z^2} e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}.
+\end{equation}
+In particular, $\nu(\varphi_z = 0) = 0$ for every $z\ne 0$.
+\end{proposition}
+
+\begin{proof}
+Fix an integer $K\ge 1$ and take $R>2K$. For every $z\in D_K$, we have $|z|_\infty\le K$ and hence the inclusions
+\[
+ -z \in D_{R-K} - z \subseteq D_R \subseteq D_{R+K} - z.
+\]
+Enlarging a domain that already contains the candidate site $-z$ can only prevent $-z$ from being its minimizer. Thus, for every $z\in D_K$ and $h\ge 0$,
+\begin{align*}
+ P\big(\arg\min_{D_{R+K}-z} X = -z,\ X_{-z}\ge -h\big)
+ &\le P\big(\arg\min_{D_R} X = -z,\ X_{-z}\ge -h\big) \\
+ &\le P\big(\arg\min_{D_{R-K}-z} X = -z,\ X_{-z}\ge -h\big).
+\end{align*}
+Summing over $z\in D_K$ (noting that $D_K=-D_K$ and that the events $\{\arg\min_{D_R} X = -z\}$ are almost surely pairwise disjoint, while on $\{\arg\min_{D_R} X = -z\}$ the condition $X_{-z}\ge -h$ is precisely $A_R(h)$) and applying Lemma~\ref{lem:reroot} at radii $R+K$ and $R-K$ gives
+\begin{align*}
+ \frac{p_{R+K}}{p_R}\sum_{z\in D_K} \E_{\nu_{R+K}}\big[e^{-\alpha X_z}\1_{\{X_z\le h\}}\big]
+ &\le p_R^{-1} P\big(A_R(h),\ \arg\min_{D_R} X \in D_K\big) \\
+ &\le \frac{p_{R-K}}{p_R}\sum_{z\in D_K} \E_{\nu_{R-K}}\big[e^{-\alpha X_z}\1_{\{X_z\le h\}}\big].
+\end{align*}
+Let $h>0$ lie outside the countable union over $z\in\Z^2$ of the atoms of the marginal law of $\varphi_z$ under $\nu$. For each $z\in D_K$, the function $x\mapsto e^{-\alpha x}\1_{\{0\le x\le h\}}$ is bounded in $[0,1]$. For $R\ge K$ the $D_K$-marginals of $\nu_R$ and of $\nu$ are supported on $[0,\infty)^{D_K}$, and relative to $[0,\infty)$ this function is continuous except at $h$, which is not an atom; so weak convergence of these marginals as measures on $[0,\infty)^{D_K}$ applies. Taking $R=2^r$ and letting $r\to\infty$, we have $p_{2^r\pm K}/p_{2^r}\to 1$ (since $p_R\sim c_*/\sqrt{\log R}$) and $\nu_{2^r\pm K}\Rightarrow\nu$ locally. Both the left- and right-hand sides therefore converge to $\sum_{z\in D_K}\E_\nu[e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}]$, so
+\[
+ \lim_{r\to\infty} p_{2^r}^{-1} P\big(A_{2^r}(h),\ \arg\min_{D_{2^r}} X \in D_K\big)
+ = \sum_{z\in D_K}\E_\nu\big[e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}\big].
+\]
+On the other hand,
+\[
+ p_{2^r}^{-1} P\big(A_{2^r}(h),\ \arg\min_{D_{2^r}} X \in D_K\big)
+ = \frac{P(A_{2^r}(h))}{p_{2^r}} - p_{2^r}^{-1} P\big(A_{2^r}(h),\ \arg\min_{D_{2^r}} X \notin D_K\big).
+\]
+Letting $r\to\infty$ and then $K\to\infty$, Proposition~\ref{prop:B-exists}, Corollary~\ref{cor:argmin-tight}, and monotone convergence give
+\[
+ B(h) = \sum_{z\in\Z^2}\E_\nu\big[e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}\big]
+ = \E_\nu\sum_{z\in\Z^2} e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}}
+\]
+for every regular depth $h>0$.
+
+Denote the right-hand side of~\eqref{eq:weighted-count} by $W(h)$. For any $h\ge 0$, pick a regular value $h_0>h$; then $W(h_0)=B(h_0)<\infty$, so dominated convergence shows that $W$ is right-continuous on $[0,\infty)$. Because $B$ is continuous on $[0,\infty)$ and $W(h')=B(h')$ for a dense set of $h'>0$, letting regular values $h'\downarrow h$ gives $W(h)=B(h)$ for all $h\ge 0$. At $h=0$, since $\varphi_0=0$ and $\varphi_z\ge 0$ $\nu$-almost surely, this reads $1 = B(0) = W(0) = 1 + \sum_{z\ne 0}\nu(\varphi_z=0)$, whence $\nu(\varphi_z=0)=0$ for all $z\ne 0$.
+\end{proof}
+
+\section{Single-pin change and ballot evaluation}\label{sec:ballot}
+
+To evaluate $B(h)$ in terms of the ballot functional $R_0$ of Gufler and Louidor~\cite{GL22}, we compare two single-pin conditionings of a zero-boundary discrete Gaussian free field in a square under the same ceiling. We first verify that the single-point inner boundary satisfies all hypotheses of~\cite{GL22}.
+
+\begin{lemma}[Single-point inner boundary in the Gufler--Louidor ballot theorem]\label{lem:gl-hyp}
+Let $U=(-1,1)^2$, let $V=B(0,1/4)$ be the open Euclidean disk of radius $1/4$ centered at~$0$, and set $V^-=\R^2\setminus\overline{V}$, $k=0$, and $\zeta=\eta=0$. For integers $N\ge 3$, set $n=\log N$ and define the centering $m_M = 2\sqrt{g}\log M - \frac{3}{4}\sqrt{g}\log\log M$ ($M\ge 3$). In the notation of~\cite{GL22}:
+\begin{enumerate}
+ \item For $n=\log N$, the discretized domains in~\cite[(1.3)]{GL22} are
+ \[
+  U_n = \{x\in\Z^2 : |x|_\infty \le N-1\},
+  \qquad (V^-)_0 = \Z^2\setminus\{0\},
+ \]
+ so the inner boundary of $U_n\cap (V^-)_0$ is $\partial (V^-)_0 = \{0\}$ and its outer boundary is $\partial U_n = \{x\in\Z^2 : |x|_\infty=N,\ |x_1|\ne |x_2|\}$.
+ \item For any $0<\epsilon\le 1/4$, one has $V\in\mathcal{D}_\epsilon$ (and $U\in\mathcal{D}_\epsilon$).
+ \item Under~\cite[(1.6)]{GL22}, $m_0=0$ and $m_n = m_N$ for $N\ge 3$. For any fixed $h\ge 0$, the constant outer boundary correction $u_n := m_n - m_{N+1} = O(1/N)$ and the constant inner boundary corrections $v\equiv m_0 - h$ and $v\equiv m_0$ have zero oscillation, satisfy $\bar u_n(0)=u_n\le \epsilon^{-1}$ and $\bar v(\infty)=v\le \epsilon^{-1}$, and satisfy the growth condition~\cite[(1.8)]{GL22}, which here reads $(1+\bar u_n(0)^-)(1+\bar v(\infty)^-)\le(1+|u_n|)(1+h)\le n^{1-\epsilon}$, for all sufficiently large $N$.
+ \item Consequently, Theorem~1.1 and Propositions~1.2, 1.4, and~1.5 of~\cite{GL22} apply at $k=0$, giving $R_0(m_0)>0$, $R_0(m_0-h)>0$, and
+ \begin{equation}\label{eq:R0-asymp}
+  \lim_{h\to\infty}\frac{R_0(m_0-h)}{h} = 1.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall from~\cite[(1.3)]{GL22} that for a domain $W\subset\R^2$ and scale $l\ge 0$, $W_l=\{x\in\Z^2 : d(e^{-l}x, W^c) > e^{-l}/2\}$, where $d$ is Euclidean distance. For $U=(-1,1)^2$ and $e^{-n}=1/N$, a lattice point $x=(x_1,x_2)$ satisfies $e^{-n}x\in U$ if and only if $|x|_\infty\le N-1$, in which case $d(x/N,U^c)=(N-|x|_\infty)/N \ge 1/N > 1/(2N)$; hence $U_n=\{|x|_\infty\le N-1\}$, and its lattice boundary $\partial U_n$ consists of all sites at $\ell_\infty$-distance $N$ from $0$ that are adjacent to $U_n$, namely $\{|x|_\infty=N\}$ minus the four corners $(\pm N,\pm N)$. For $V^-=\R^2\setminus\overline{B(0,1/4)}$ at scale $k=0$ ($e^{-0}=1$), we have $d(x,\overline{B(0,1/4)})=(|x|-1/4)_+$, which exceeds $1/2$ if and only if $|x|>3/4$; among lattice points this is precisely $\Z^2\setminus\{0\}$, so $(V^-)_0=\Z^2\setminus\{0\}$ and $\partial(V^-)_0=\{0\}$ (cf.\ Remark~2 after Theorem~1.8 of~\cite{GL22}, where single-point discretisations at scale $\ell=0$ are explicitly allowed).
+
+For item~(2), $V=B(0,1/4)$ is a bounded open disk with $B(0,\epsilon)\subset V$ whenever $0<\epsilon\le 1/4$, boundary diameter $1/2$, and connected exterior $V^-$, so $V\in\mathcal{D}_\epsilon$ (and likewise $U=(-1,1)^2\in\mathcal{D}_\epsilon$).
+
+For item~(3), the centering in~\cite[(1.6)]{GL22} is $m_l = 2\sqrt{g}\,l - \frac{3}{4}\sqrt{g}\log^+ l$, giving $m_0=0$ and $m_{\log N}=m_N$ for $N\ge 3$. The bounded harmonic extension of a constant boundary function is that same constant, so $\bar u_n(0)=u_n=m_N-m_{N+1}=O(1/N)\le 0$ and $\bar v(\infty)=v\in\{m_0-h, m_0\}$ (equal to $-h$ or $0$) both have zero oscillation and lie below $\epsilon^{-1}$. Since $\bar u_n(0)^-=|u_n|$ and $\bar v(\infty)^-\le h$, for fixed $h\ge 0$ we get $(1+\bar u_n(0)^-)(1+\bar v(\infty)^-)\le (1+|u_n|)(1+h)\le n^{1-\epsilon}$ for all sufficiently large $N$, verifying~\cite[(1.8)]{GL22}.
+
+Item~(4) now follows directly from~\cite{GL22}: Proposition~1.5 gives positivity of $R_0(m_0)$ and $R_0(m_0-h)$ (since $v(\infty)\le \epsilon^{-1}$), and Proposition~1.4 holds for all $k\ge 0$, yielding $R_0(m_0-h)=(1+o(1))(m_0-h)^- = (1+o(1))h$ as $h\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:ballot-eval}
+For every $h\ge 0$,
+\begin{equation}\label{eq:B-R0}
+ B(h) = \frac{R_0(m_0 - h)}{R_0(m_0)}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:B-linear}
+ \lim_{h\to\infty}\frac{B(h)}{h} = \frac{1}{R_0(m_0)} \in (0,\infty).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For an integer $N\ge 3$, let $H=(H_x)_{x\in U_n}$ be the zero-boundary discrete Gaussian free field on $U_n=\{x\in\Z^2:|x|_\infty\le N-1\}$ (with $H_x=0$ on $\partial U_n$) in the standard normalization with covariance $(I-P_{\mathrm{SRW}})^{-1}$ on $U_n$, where $P_{\mathrm{SRW}}$ is the transition kernel of simple random walk killed upon exiting $U_n$. Notice that for $D=(-1,1)^2$, every $x\in U_n$ satisfies $\operatorname{dist}_\infty(x/(N+1), D^c) \ge 2/(N+1) > 1/(N+1)$, so the sequence $(U_n)_{N\ge 3}$ is an admissible approximation of $D=(-1,1)^2$ at scale $N+1$ in the sense of~\cite[(1.26)]{Biskup17}. Set the ceiling to be the admissible-scale centering
+\[
+ s := m_{N+1} = 2\sqrt{g}\log(N+1) - \frac{3}{4}\sqrt{g}\log\log(N+1).
+\]
+Let $p(\cdot)$ be the marginal Gaussian density of $H_0$, and for $h\ge 0$ let
+\[
+ Q_{N,h} := \Pb\big(H_x \le s \text{ for all } x\in U_n\setminus\{0\} \;\big|\; H_0 = s - h\big).
+\]
+We compare $Q_{N,h}$ with $Q_{N,0}$ at the same ceiling $s$.
+
+Because the precision matrix $I-P_{\mathrm{SRW}}$ of $H$ has unit diagonal, the conditional law of $H_0$ given $(H_x)_{x\in U_n\setminus\{0\}}$ is $\mathcal{N}(\overline{H}, 1)$, where $\overline{H} = \frac{1}{4}\sum_{|e|=1} H_e$. The ratio of its conditional densities at $s-h$ and $s$ is
+\[
+ \frac{\exp\big(-\frac{1}{2}(s-h-\overline{H})^2\big)}{\exp\big(-\frac{1}{2}(s-\overline{H})^2\big)}
+ = \exp\!\Big(h(s-\overline{H}) - \frac{h^2}{2}\Big).
+\]
+Multiplying by $\1_{\{H_x\le s\ \forall x\in U_n\setminus\{0\}\}}$ and integrating over the marginal law of $(H_x)_{x\in U_n\setminus\{0\}}$ produces the exact finite-volume identity
+\begin{equation}\label{eq:pin-change}
+ \frac{p(s-h)\,Q_{N,h}}{p(s)\,Q_{N,0}}
+ = \E\big[e^{h(s-\overline{H}) - h^2/2} \;\big|\; H_0 = s,\ H \le s \text{ on } U_n\big].
+\end{equation}
+
+We now pass to the limit $N\to\infty$ on both sides of~\eqref{eq:pin-change}. First, write $\varphi^{(N)}_x := s - H_x$ for the gap field; then $s-\overline{H} = \frac{1}{4}\sum_{|e|=1}\varphi^{(N)}_e = D(\varphi^{(N)}) + \alpha$, so~\eqref{eq:pin-change} rearranges to
+\begin{equation}\label{eq:pin-ratio}
+ \frac{Q_{N,h}}{Q_{N,0}}
+ = \frac{p(s)}{p(s-h)} e^{\alpha h}\,\E\big[e^{h D(\varphi^{(N)}) - h^2/2} \;\big|\; H_0 = s,\ H \le s \text{ on } U_n\big].
+\end{equation}
+Since $\Var(H_0)=g\log N + O(1)$ and $s = 2\sqrt{g}\log N + O(\log\log N)$, the marginal density ratio satisfies
+\[
+ \frac{p(s-h)}{p(s)}
+ = \exp\!\left(\frac{2sh - h^2}{2\Var(H_0)}\right)
+ \longrightarrow \exp\!\left(\frac{2\sqrt{g}\,h}{g}\right) = e^{\alpha h}
+ \qquad (N\to\infty),
+\]
+so $(p(s)/p(s-h))e^{\alpha h}\to 1$. Second, because $U_n$ is admissible for $(-1,1)^2$ at scale $N+1$ (both conditions~\cite[(1.26)--(1.27)]{Biskup17} hold: $U_n$ is contained in the scaled domain, and it contains $\{x:\mathrm{dist}_\infty(x/(N+1),\mathbb{R}^2\setminus(-1,1)^2)>\delta\}$ once $N+1>2/\delta$) and the conditioning is at $H_0=m_{N+1}$ (offset $t=0$), Theorem~11.1 of Biskup~\cite{Biskup17} implies that under $\Pb(\cdot\mid H_0=s,\ H\le s\text{ on }U_n)$, the gap field $\varphi^{(N)}$ converges locally in law to $\nu$. Third, before imposing the convex ceiling event $\{H\le s\}$, the conditional law of $H$ given $H_0=s$ is Gaussian on an affine subspace, and the linear functional $s-\overline{H}$ coincides on $\{H_0=s\}$ with $H_0-\overline{H}=\langle (I-P_{\mathrm{SRW}})e_0, H\rangle$. Its unconditional variance is $\langle (I-P_{\mathrm{SRW}})e_0, e_0\rangle = 1$, and $\Cov(H_0-\overline{H}, H_0) = \langle e_0, e_0\rangle = 1$, so conditioning on $H_0=s$ leaves
+\[
+ \Var(s-\overline{H}\mid H_0=s) = \Var(H_0-\overline{H}\mid H_0=s) = 1 - \frac{1}{\Var(H_0)} < 1.
+\]
+Lemma~\ref{lem:prekopa} therefore applies to $D(\varphi^{(N)})=(s-\overline{H})-\alpha$ under $\Pb(\cdot\mid H_0=s,\ H\le s)$, giving uniform integrability of $e^{h D(\varphi^{(N)}) - h^2/2}$. Passing to the limit $N\to\infty$ in~\eqref{eq:pin-ratio} yields
+\begin{equation}\label{eq:Q-lim-B}
+ \lim_{N\to\infty}\frac{Q_{N,h}}{Q_{N,0}} = \E_\nu\big[e^{h D(\varphi) - h^2/2}\big] = B(h).
+\end{equation}
+
+On the other hand, subtracting the constant $s$ from the entire field $H$ (including its boundary values) expresses $Q_{N,h}$ as the probability that the discrete Gaussian free field on $U_n\cap (V^-)_0 = U_n\setminus\{0\}$, with outer boundary value $-s = -m_n + u_n$ on $\partial U_n$ (where $u_n = m_n - m_{N+1} = O(1/N)$) and inner boundary value $-h = -m_0 + (m_0-h)$ on $\partial(V^-)_0=\{0\}$, remains nonpositive everywhere on $U_n\cap (V^-)_0$. Likewise $Q_{N,0}$ is the same probability with the identical outer boundary value $-m_n + u_n$ and inner boundary value $0 = -m_0 + m_0$ on $\{0\}$. By Lemma~\ref{lem:gl-hyp}, Theorem~1.1 and Proposition~1.2 of Gufler and Louidor~\cite{GL22} apply to both $Q_{N,h}$ and $Q_{N,0}$ with the same positive outer factor $L_n(u_n)$, which cancels in the ratio:
+\[
+ \lim_{N\to\infty}\frac{Q_{N,h}}{Q_{N,0}} = \frac{R_0(m_0 - h)}{R_0(m_0)}.
+\]
+Combining this with~\eqref{eq:Q-lim-B} proves~\eqref{eq:B-R0}, and~\eqref{eq:B-linear} follows immediately from~\eqref{eq:R0-asymp} and $R_0(m_0)>0$.
+\end{proof}
+
+\section{From weighted count to ordinary count}\label{sec:tauberian}
+
+We now complete the proof of Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part~(1) is the combination of Propositions~\ref{prop:B-exists}, \ref{prop:weighted-count}, and~\ref{prop:ballot-eval}, and $B(h)/h\to c := 1/R_0(m_0)\in(0,\infty)$ is~\eqref{eq:B-linear}.
+
+Set $\ell(h) := \log B(h)$ for $h\ge 0$. By Proposition~\ref{prop:B-exists}, $\ell$ is smooth and concave on $[0,\infty)$, and~\eqref{eq:B-linear} gives $\ell(h) = \log h + \log c + o(1)$ as $h\to\infty$. Fix any $\varepsilon\in(0,1)$. By concavity of $\ell$, for every $h>0$ the derivative $\ell'(h)$ is bracketed by the right and left secant slopes on $[h,(1+\varepsilon)h]$ and $[(1-\varepsilon)h, h]$:
+\[
+ \frac{\ell((1+\varepsilon)h) - \ell(h)}{\varepsilon h}
+ \le \ell'(h)
+ \le \frac{\ell(h) - \ell((1-\varepsilon)h)}{\varepsilon h}.
+\]
+Multiplying by $h$ and letting $h\to\infty$, we use $\ell((1\pm\varepsilon)h)-\ell(h)\to\log(1\pm\varepsilon)$ to obtain
+\[
+ \frac{\log(1+\varepsilon)}{\varepsilon}
+ \le \liminf_{h\to\infty} h\ell'(h)
+ \le \limsup_{h\to\infty} h\ell'(h)
+ \le \frac{-\log(1-\varepsilon)}{\varepsilon}.
+\]
+Letting $\varepsilon\downarrow 0$, both outer limits tend to~$1$, so $\lim_{h\to\infty} h\ell'(h) = 1$. Therefore
+\begin{equation}\label{eq:Bprime-lim}
+ \lim_{h\to\infty} B'(h) = \lim_{h\to\infty} \frac{B(h)}{h}\cdot h\ell'(h) = c = \frac{1}{R_0(m_0)}.
+\end{equation}
+
+Finally, let $\mu$ be the Borel measure on $[0,\infty)$ defined by $\mu([0,t]) = \E_\nu f_t = \E_\nu\sum_{z\in\Z^2}\1_{\{0\le\varphi_z\le t\}}$. Since $\varphi_z\ge 0$ $\nu$-almost surely, Proposition~\ref{prop:weighted-count} and Tonelli's theorem give
+\[
+ \int_{[0,h]} e^{-\alpha t}\,d\mu(t) = \E_\nu\sum_{z\in\Z^2} e^{-\alpha\varphi_z}\1_{\{\varphi_z\le h\}} = B(h) \qquad (h\ge 0).
+\]
+Because $B$ is smooth on $[0,\infty)$ with $B(0)=1$, the measure $e^{-\alpha t}\,d\mu(t)$ on $[0,\infty)$ equals $\delta_0(dt) + B'(t)\1_{(0,\infty)}(t)\,dt$. Multiplying by $e^{\alpha t}$ yields
+\[
+ \E_\nu f_h = \mu([0,h]) = \int_{[0,h]} e^{\alpha t}\,dB(t) = 1 + \int_0^h e^{\alpha t} B'(t)\,dt \qquad (h\ge 0).
+\]
+Given $\eta>0$, by~\eqref{eq:Bprime-lim} choose $T>0$ such that $|B'(t)-c|\le\eta$ for all $t\ge T$. Then for all $h>T$,
+\[
+ e^{-\alpha h}\E_\nu f_h
+ = e^{-\alpha h}\!\left(1 + \int_0^T e^{\alpha t} B'(t)\,dt\right)
+ + e^{-\alpha h}\int_T^h e^{\alpha t} B'(t)\,dt.
+\]
+The first term tends to $0$ as $h\to\infty$, while the second lies within $\eta/\alpha$ of $(c/\alpha)(1 - e^{-\alpha(h-T)})$. Sending $h\to\infty$ and then $\eta\downarrow 0$ yields
+\[
+ \lim_{h\to\infty} e^{-\alpha h}\,\E_\nu f_h = \frac{c}{\alpha} = \frac{1}{\alpha R_0(m_0)} \in (0,\infty),
+\]
+completing the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Finite-volume numerical verification}\label{sec:numerics}
+
+As a consistency check on the finite-volume identities underlying Sections~\ref{sec:tilt}--\ref{sec:ballot}, we checked the potential-kernel covariances, the score tilt~\eqref{eq:finite-B} and the rerooting identity~\eqref{eq:reroot} by direct numerical computation and Monte Carlo sampling. The programs and their outputs are in the repository.
+
+First, evaluating $a(x)$ by numerical quadrature of its Fourier integral gives $a(1,0)=1$, $a(1,1)=4/\pi$ and $a(2,0)=4-8/\pi$ to within $10^{-15}$. Forming the exact covariance matrix of $X$ on $D_{24}\setminus\{0\}$ ($2{,}400$ sites) gives $\Var_P(D(X))=1$ to within $10^{-15}$ and $\max_{x}|\Cov_P(D(X),X_x)-1|\le 5\times 10^{-14}$. With $4\times10^4$ exact Gaussian draws at $R=24$, the two sides of the score tilt~\eqref{eq:finite-B}, $P(A_R(h))/p_R$ and $\E_P[e^{hD-h^2/2}\mid A_R(0)]$, agree to within $0.4\%$ for $h\le 2$ (for instance $1.3344$ and $1.3381$ at $h=1$); for larger $h$ the tilted average is dominated by few samples.
+
+Second, Table~\ref{tab:reroot} compares the left- and right-hand sides of the finite-volume rerooting identity~\eqref{eq:reroot} at $R=6$, estimated from $6\times 10^6$ exact Gaussian draws of $X$ on $D_8\setminus\{0\}$ (so that $D_R-z\subset D_8$ for all listed $z$; here $p_6\approx 0.7159$). Every discrepancy is within $1.6$ per-row standard errors (last column).
+
+\begin{table}[h]
+\centering\small
+\caption{Monte Carlo test of the finite-volume rerooting identity~\eqref{eq:reroot} at $R=6$ ($6\times 10^6$ samples on $D_8\setminus\{0\}$); $\sigma=\sqrt{\mathrm{RHS}/(6\times10^6)}$ is the per-row binomial standard error of the right-hand side.}
+\label{tab:reroot}
+\begin{tabular}{@{}r c r r r@{}}
+\toprule
+$h$ & $z$ & LHS of~\eqref{eq:reroot} & RHS of~\eqref{eq:reroot} & (LHS$-$RHS)$/\sigma$ \\
+\midrule
+$0.5$ & $(1,0)$ & $0.008540$ & $0.008599$ & $-1.6$ \\
+$0.5$ & $(1,1)$ & $0.003219$ & $0.003235$ & $-0.7$ \\
+$0.5$ & $(2,1)$ & $0.001303$ & $0.001315$ & $-0.8$ \\
+$1.0$ & $(1,0)$ & $0.013497$ & $0.013533$ & $-0.8$ \\
+$1.0$ & $(1,1)$ & $0.005324$ & $0.005363$ & $-1.3$ \\
+$1.0$ & $(2,1)$ & $0.002229$ & $0.002218$ & $0.6$ \\
+$2.0$ & $(1,0)$ & $0.016969$ & $0.016969$ & $0.0$ \\
+$2.0$ & $(1,1)$ & $0.007076$ & $0.007102$ & $-0.8$ \\
+$2.0$ & $(2,1)$ & $0.003092$ & $0.003068$ & $1.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At numerically accessible radii, the finite-volume ratio $B_R(h)=P(A_R(h))/p_R$ is bounded above by $1/p_R$ (for instance $p_{24}\approx 0.645$), because $p_R$ decays only as $c_*/\sqrt{\log R}$. Thus the linear asymptotic $B(h)\sim h/R_0(m_0)$ lies far beyond direct finite-box simulation and is supplied by Proposition~1.4 of~\cite{GL22}.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data set was produced. Any programs used for the numerical checks are in the repository
+\url{https://github.com/yspennstate/dgff-extremal-cluster-mean-size}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2) and recorded in dated notes. They were checked independently by three further agents, each with its own derivation: two running Anthropic's Claude and one running OpenAI's Codex (GPT-6.2) on a separate machine. The numerical checks of Section~\ref{sec:numerics} were run by the auditing agents; the programs are in the repository. An agent running Google's Gemini drafted the text from those records, and agents running Anthropic's Claude revised it and checked the citations against the cited sources. No proof assistant was used. The extremal process and the cluster studied here are due to Biskup and Louidor~\cite{BL18}, with background in~\cite{Biskup17}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{Biskup17}
+M.~Biskup,
+\emph{Extrema of the two-dimensional discrete Gaussian free field},
+in: Random Graphs, Phase Transitions, and the Gaussian Free Field, Springer Proc.\ Math.\ Stat.\ \textbf{304}, Springer, Cham, 2020, 163--407; arXiv:1712.09972 (equation, theorem and page numbers here refer to the arXiv version).
+
+\bibitem{BL18}
+M.~Biskup and O.~Louidor,
+\emph{Full extremal process, cluster law and freezing for the two-dimensional discrete Gaussian free field},
+Adv.\ Math.\ \textbf{330} (2018), 589--687, arXiv:1606.00510.
+
+\bibitem{CHL19}
+A.~Cortines, L.~Hartung, and O.~Louidor,
+\emph{The structure of extreme level sets in branching Brownian motion},
+Ann.\ Probab.\ \textbf{47} (2019), no.~4, 2257--2302, arXiv:1703.06529.
+
+\bibitem{CMLS26}
+A.~Cortines, O.~Louidor, H.~Ma, and A.~\v{S}vejda,
+\emph{Aging in a spin glass with logarithmic correlations},
+arXiv:2608.13361v2 (2026).
+
+\bibitem{GL22}
+S.~Gufler and O.~Louidor,
+\emph{Ballot theorems for the two-dimensional discrete Gaussian free field},
+J.\ Stat.\ Phys.\ \textbf{189} (2022), Art.~13, arXiv:2012.11467.
+
+\bibitem{BDZ16}
+M.~Bramson, J.~Ding, and O.~Zeitouni,
+\emph{Convergence in law of the maximum of the two-dimensional discrete Gaussian free field},
+Comm.\ Pure Appl.\ Math.\ \textbf{69} (2016), 62--123. \url{https://doi.org/10.1002/cpa.21621}
+
+\bibitem{BGL24}
+M.~Biskup, S.~Gufler, and O.~Louidor,
+\emph{Near-maxima of the two-dimensional discrete Gaussian free field},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{60} (2024), 281--311. \url{https://doi.org/10.1214/23-AIHP1418}
+
+\bibitem{BL16}
+M.~Biskup and O.~Louidor,
+\emph{Extreme local extrema of two-dimensional discrete Gaussian free field},
+Comm.\ Math.\ Phys.\ \textbf{345} (2016), 271--304. \url{https://doi.org/10.1007/s00220-015-2565-8}
+
+\bibitem{BL76}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J.\ Funct.\ Anal.\ \textbf{22} (1976), 366--389. \url{https://doi.org/10.1016/0022-1236(76)90004-5}
+
+\bibitem{CHL19b}
+A.~Cortines, L.~Hartung, and O.~Louidor,
+\emph{More on the structure of extreme level sets in branching Brownian motion},
+arXiv:1902.08197.
+
+\bibitem{DZ14}
+J.~Ding and O.~Zeitouni,
+\emph{Extreme values for two-dimensional discrete Gaussian free field},
+Ann.\ Probab.\ \textbf{42} (2014), 1480--1515. \url{https://doi.org/10.1214/13-AOP859}
+
+\bibitem{Har04}
+G.~Harg\'e,
+\emph{A convex/log-concave correlation inequality for Gaussian measure and an application to abstract Wiener spaces},
+Probab.\ Theory Related Fields \textbf{130} (2004), 415--440. \url{https://doi.org/10.1007/s00440-004-0365-8}
+
+\bibitem{HLW24}
+L.~Hartung, O.~Louidor, and T.~Wu,
+\emph{On the growth of the extremal and cluster level sets in branching Brownian motion},
+arXiv:2405.17634 (2024).
+
+\bibitem{Pre71}
+A.~Pr\'ekopa,
+\emph{Logarithmic concave measures with application to stochastic programming},
+Acta Sci.\ Math.\ (Szeged) \textbf{32} (1971), 301--316.
+
+\bibitem{Pre73}
+A.~Pr\'ekopa,
+\emph{On logarithmic concave measures and functions},
+Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Spitzer76}
+F.~Spitzer,
+\emph{Principles of Random Walk}, 2nd ed.,
+Graduate Texts in Mathematics \textbf{34}, Springer, New York, 1976.
+
+\bibitem{SW14}
+A.~Saumard and J.~A.~Wellner,
+\emph{Log-concavity and strong log-concavity: a review},
+Statist.\ Surv.\ \textbf{8} (2014), 45--114. \url{https://doi.org/10.1214/14-SS107}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

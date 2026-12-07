@@ -1,0 +1,11 @@
+a(1,0)= 1.0000000000000002 a(1,1)= 1.2732395447351623 4/pi= 1.2732395447351628 a(2,0)= 1.4535209105296745 4-8/pi= 1.4535209105296745
+a(30,40)-g log 50 = 1.0293916008683603  c0=(2*euler+log 8)/pi= 1.0293737056545709
+Var D = 1.0000000000000007   max|Cov(D,X_x)-1| = 4.596323321948148e-14
+R=24 n=2400 samples=40000 p_R=0.6448 time=18s
+  h=0.25: B_R(h)=P(A_R(h))/p_R=1.1019  tilt E[e^(hD-h^2/2)|A]=1.1022  rerooting S_R(h)=1.0984  E f_h=1.136  e^(-alpha h)E f_h=0.6070
+  h=0.5: B_R(h)=P(A_R(h))/p_R=1.1937  tilt E[e^(hD-h^2/2)|A]=1.1934  rerooting S_R(h)=1.1863  E f_h=1.362  e^(-alpha h)E f_h=0.3890
+  h=1.0: B_R(h)=P(A_R(h))/p_R=1.3344  tilt E[e^(hD-h^2/2)|A]=1.3381  rerooting S_R(h)=1.3272  E f_h=2.307  e^(-alpha h)E f_h=0.1881
+  h=1.5: B_R(h)=P(A_R(h))/p_R=1.4283  tilt E[e^(hD-h^2/2)|A]=1.4332  rerooting S_R(h)=1.4205  E f_h=4.489  e^(-alpha h)E f_h=0.1045
+  h=2.0: B_R(h)=P(A_R(h))/p_R=1.4858  tilt E[e^(hD-h^2/2)|A]=1.4868  rerooting S_R(h)=1.4769  E f_h=9.055  e^(-alpha h)E f_h=0.0602
+  h=2.5: B_R(h)=P(A_R(h))/p_R=1.5193  tilt E[e^(hD-h^2/2)|A]=1.5089  rerooting S_R(h)=1.5082  E f_h=17.878  e^(-alpha h)E f_h=0.0339
+  h=3.0: B_R(h)=P(A_R(h))/p_R=1.5365  tilt E[e^(hD-h^2/2)|A]=1.4970  rerooting S_R(h)=1.5244  E f_h=33.718  e^(-alpha h)E f_h=0.0183
